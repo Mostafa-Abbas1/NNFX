@@ -1,0 +1,6 @@
+Algorithm,Trades,Win_Rate_%,Profit_Factor,Return_%,Max_DD_%,Avg_Win_%,Avg_Loss_%,Trades_per_Year
+NoTrail+Rex Oscillator,8408,36.72,1.002,-80.88,-98.33,2.041,-1.183,525.5
+NoTrail+SSL Channel,7586,34.67,1.008,-91.61,-99.56,2.897,-1.528,474.1
+NoTrail+ASH,7517,33.86,0.98,-98.58,-99.35,2.71,-1.416,469.8
+NoTrail+HalfTrend,8585,35.69,0.95,-98.76,-99.38,1.793,-1.049,536.6
+NoTrail (nur SL),522,5.56,1.499,-100.0,-100.0,50.96,-2.0,32.6

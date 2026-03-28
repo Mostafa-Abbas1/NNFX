@@ -1,0 +1,47 @@
+Metric,Value
+Start_Date,2010-01-01
+End_Date,2025-12-31
+Years,16.0
+Initial_Capital,10000
+Final_Capital,1543645.05
+Total_Return_Pct,15336.45
+CAGR_Pct,37.03
+Max_Drawdown_Pct,-57.42
+Median_Drawdown_Pct,-15.0
+Time_in_Drawdown_Pct,89.97
+Profit_Factor,1.18
+Total_Trades,4002
+Wins,1887
+Losses,2113
+Breakeven,2
+Win_Rate_Pct,47.15
+Avg_PnL_Pct,0.1441
+Avg_R_Multiple,0.0918
+Avg_Holding_Days,18.1
+Long_Trades,1970
+Long_Win_Rate_Pct,47.92
+Long_Total_PnL_Pct,342.28
+Short_Trades,2032
+Short_Win_Rate_Pct,46.41
+Short_Total_PnL_Pct,234.58
+Gross_Profit_Pct,3744.25
+Gross_Loss_Pct,-3167.4
+Avg_Win_Pct,1.9842
+Avg_Loss_Pct,-1.499
+Best_Trade_Pct,10.7811
+Worst_Trade_Pct,-1.5
+Trades_Per_Year,250.2
+Active_Pairs,21
+---,---
+STRATEGY_CONFIG,---
+Baseline,ALMA (Period: 50)
+C1,"Stochastic (K: 14, D: 3)"
+C2,None
+Volume,WAE
+Exit,None (Trailing only)
+Max_Baseline_Distance_ATR,2.5
+Risk_Per_Trade_Pct,1.5
+SL_ATR,1.5
+Partial_TP_ATR,2.0
+Trailing_SL_ATR,2.0
+Excluded_Pairs,"USDJPY, USDCAD, GBPUSD, EURCAD, AUDCAD, EURUSD, GBPCAD, CHFJPY, EURGBP"

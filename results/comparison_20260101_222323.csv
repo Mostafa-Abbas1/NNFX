@@ -1,0 +1,9 @@
+Algorithm,Trades,Win_Rate_%,Profit_Factor,Return_%,Max_DD_%,Avg_Win_%,Avg_Loss_%,Trades_per_Year
+Partial@2ATR + Trail@2.5ATR,6942,44.67,1.053,485.5,-96.4,2.605,-1.998,433.9
+Original SL/TP (kein Trailing),9620,60.62,1.028,133.14,-95.94,1.333,-1.998,601.2
+Partial@1ATR + Trail@3.0ATR,8428,60.96,1.012,-62.38,-96.56,1.294,-1.998,526.8
+Partial@2ATR + Trail@2.0ATR,7196,44.33,1.012,-65.22,-98.54,2.539,-1.998,449.8
+Partial@1ATR + Trail@2.5ATR,9105,60.87,1.002,-76.75,-97.11,1.287,-1.998,569.1
+Partial@2ATR + Trail@1.5ATR,7207,44.36,0.999,-85.82,-98.58,2.503,-1.998,450.4
+Partial@1ATR + Trail@2.0ATR,9357,60.72,0.961,-98.6,-99.29,1.242,-1.998,584.8
+Partial@1ATR + Trail@1.5ATR,9388,60.72,0.93,-99.84,-99.85,1.202,-1.998,586.8

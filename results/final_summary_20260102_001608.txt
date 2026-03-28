@@ -1,0 +1,21 @@
+FINALE STRATEGIE ZUSAMMENFASSUNG
+==================================================
+
+STRATEGIE:
+  Baseline: ALMA (Period 50)
+  C1: Stochastic (K=14, D=3)
+  C2: Keiner
+  Volume: WAE
+  Exit: Keiner (nur Trailing)
+  SL: 1.5 ATR
+  Partial TP: +2.0 ATR (50%)
+  Trailing: 2.5 ATR
+  Risiko: 2% pro Trade
+
+ERGEBNISSE:
+  Total Return: 2914.8%
+  CAGR: 23.7%
+  Max Drawdown: -87.9%
+  Win Rate: 45.6%
+  Profit Factor: 1.08
+  Total Trades: 5978

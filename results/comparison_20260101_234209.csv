@@ -1,0 +1,6 @@
+Algorithm,Trades,Win_Rate_%,Profit_Factor,Return_%,Max_DD_%,Avg_Win_%,Avg_Loss_%,Trades_per_Year
+Full (nur Trailing),5978,45.62,1.082,2914.81,-87.89,2.576,-1.998,373.6
+Full+ASH,7781,39.85,1.024,-16.73,-94.48,2.252,-1.458,486.3
+Full+SSL Channel,7620,40.54,1.013,-61.28,-97.17,2.377,-1.601,476.2
+Full+Rex Oscillator,8412,38.01,1.002,-71.28,-97.73,1.943,-1.189,525.8
+Full+HalfTrend,8588,36.7,0.956,-97.42,-99.15,1.733,-1.052,536.8

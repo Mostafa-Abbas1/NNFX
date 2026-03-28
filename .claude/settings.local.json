@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(mkdir:*)",
+      "Bash(ls:*)",
+      "Bash(.venv/Scripts/python:*)",
+      "Bash(.venvScriptspython test_no_friday.py)",
+      "Bash(.venvScriptspython.exe test_no_friday.py)",
+      "Bash(python test_no_friday.py:*)",
+      "Bash(python export_results_to_csv.py:*)",
+      "Bash(wc:*)",
+      "Bash(find:*)",
+      "Bash(head:*)",
+      "Bash(cd:*)",
+      "Bash(python:*)",
+      "Bash(rm:*)",
+      "WebFetch(domain:www.forexfactory.com)",
+      "WebFetch(domain:forextraders.com)",
+      "WebFetch(domain:fxopen.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:theforexgeek.com)",
+      "WebFetch(domain:www.myfundedfx.com)",
+      "WebFetch(domain:ftmo.com)",
+      "WebFetch(domain:goatfundedtrader.com)",
+      "WebFetch(domain:ftmo.oanda.com)",
+      "WebFetch(domain:propfirmmatch.com)",
+      "WebFetch(domain:www.quantvps.com)",
+      "WebFetch(domain:thepayoutreport.com)",
+      "WebFetch(domain:traderssecondbrain.com)"
+    ]
+  }
+}

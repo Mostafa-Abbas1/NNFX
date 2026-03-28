@@ -1,0 +1,4 @@
+Exit_Reason,Count,Percentage,Wins,Win_Rate_Pct,Total_PnL_Pct,Avg_PnL_Pct
+stop_loss,1857,52.32,0,0.0,-2785.5,-1.5
+trailing_stop,1685,47.48,1685,100.0,3408.93,2.0231
+end_of_data,7,0.2,3,42.86,0.89,0.1269

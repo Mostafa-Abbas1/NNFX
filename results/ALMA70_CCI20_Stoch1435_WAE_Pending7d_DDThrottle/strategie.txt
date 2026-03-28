@@ -1,0 +1,164 @@
+================================================================================
+  NNFX STRATEGIE - DOKUMENTATION
+  Stand: 2026-03-18
+================================================================================
+
+
+1. STRATEGIE-UEBERSICHT
+========================
+
+  Typ:              NNFX (No Nonsense Forex) Algorithmus
+  Timeframe:        Daily (D1) + 1H fuer BE/Intrabar
+  Maerkte:          23 Forex-Paare
+  Startkapital:     10.000
+  Backtest-Zeitraum: 2010-2025 (IS: 2010-2018, OOS: 2019-2025)
+
+
+2. INDIKATOREN
+===============
+
+  Baseline:         ALMA (Arnaud Legoux Moving Average)
+                    - Periode: 70
+                    - Offset: 0.85
+                    - Sigma: 6
+
+  C1 (Confirmation): CCI (Commodity Channel Index)
+                    - Periode: 20
+                    - Signal: CCI > 0 = LONG, CCI < 0 = SHORT
+
+  C2 (Confirmation): Stochastic Oscillator
+                    - K-Periode: 14
+                    - D-Periode: 3
+                    - Smoothing: 5
+                    - Signal: K > D = LONG, K < D = SHORT
+
+  Volume:           WAE (Waddah Attar Explosion)
+                    - Default Parameter
+                    - Signal: Volume vorhanden = Bestaetigung
+
+  Exit-Indikator:   Keiner
+
+
+3. ENTRY-LOGIK (Pending Signal, 7 Tage)
+=========================================
+
+  Schritt 1: ALMA Cross erkennen
+  - Preis kreuzt ALMA(70) von unten nach oben = LONG Signal
+  - Preis kreuzt ALMA(70) von oben nach unten = SHORT Signal
+  - Dieses Signal bleibt fuer 7 Tage aktiv (Pending)
+
+  Schritt 2: Bestaetigung abwarten (innerhalb 7 Tagen)
+  Alle 3 Bedingungen muessen gleichzeitig erfuellt sein:
+  a) CCI(20) > 0 (fuer LONG) bzw. CCI(20) < 0 (fuer SHORT)
+  b) Stochastic K > D (fuer LONG) bzw. K < D (fuer SHORT)
+  c) WAE zeigt Volume
+
+  Schritt 3: Zusaetzliche Filter
+  - Preis muss weiterhin auf richtiger Seite der ALMA sein
+  - Abstand Preis-zu-ALMA darf max. 3.0 ATR betragen (MaxDist)
+  - Freitags-Pause: Am Freitag wird der gesamte Entry-Prozess eingefroren
+    (kein Cross, keine Confirmation, keine Invalidierung, kein Entry)
+  - News-Filter: Kein Entry am Tag von Zentralbank-Zinsentscheidungen oder NFP
+    (FOMC, ECB, BOE, BOJ, RBA, RBNZ, BOC, SNB + Non-Farm Payrolls)
+    Nur betroffene Paare werden geblockt (Base oder Quote Waehrung)
+  - Kein Entry wenn das Paar bereits einen offenen Trade hat
+    (inkl. "blockierter" Paare im PARTIAL-State)
+
+  Schritt 4: Trade oeffnen
+  - Entry: Close-Preis des aktuellen Tages
+  - Stop-Loss: 0.75 ATR vom Entry entfernt
+  - Positionsgroesse: basierend auf 2% Risk (flat)
+
+
+4. EXIT-LOGIK
+==============
+
+  a) Breakeven-SL (0.10 ATR Trigger, 0.05 ATR Buffer):
+     - Nur aktiv zwischen 06:00 und 24:00 UTC (Session-Filter)
+     - Wenn Preis intrabar 0.10 ATR in Gewinnrichtung laeuft,
+       wird SL auf Entry - 0.05 ATR (LONG) bzw. Entry + 0.05 ATR (SHORT) gesetzt
+     - Buffer schuetzt vor Spread/Slippage-bedingtem BE-Exit
+
+  b) Stop-Loss (0.75 ATR):
+     - Wird intrabar geprueft (1H Kerzen wenn verfuegbar)
+     - LONG: Low <= SL, SHORT: High >= SL
+     - Verlust = -2% (Risk pro Trade)
+
+  c) Take-Profit (2.0 ATR):
+     - Wird intrabar geprueft
+     - Bei TP: 100% der Position wird geschlossen (Full Close)
+     - Gewinn = Risk * (TP / SL) = 2% * 2.67 = +5.33%
+
+  d) Nach TP-Hit (PARTIAL-State):
+     - Trade wechselt in PARTIAL-State (0% verbleibend)
+     - SL wird auf Break-Even (Entry-Preis) gesetzt
+     - Trailing Stop bei 2.0 ATR wird aktiviert
+     - Dieser Mechanismus BLOCKIERT das Paar fuer neue Trades
+     - Verhindert schlechte Re-Entries
+
+  Reihenfolge pro 1H-Kerze: SL-Check -> TP-Check -> BE-Check
+
+
+5. RISK MANAGEMENT
+====================
+
+  Risk pro Trade:   2.0% (flat, kein DD-Throttle)
+  Kein DD-Throttle: Analyse zeigte dass Trades im Drawdown BESSER performen
+                    (PF 1.47 im DD vs 1.32 ausserhalb)
+                    DD-Throttle schadet daher der Recovery
+
+
+6. PAARE (23)
+==============
+
+  AUDCAD   AUDJPY   AUDNZD   AUDUSD   CADCHF
+  CADJPY   CHFJPY   EURAUD   EURCAD   EURGBP
+  EURJPY   EURNZD   EURUSD   GBPAUD   GBPCAD
+  GBPCHF   GBPJPY   GBPNZD   NZDCHF   NZDJPY
+  NZDUSD   USDCAD   USDJPY
+
+  Eliminierte Paare (negativ oder zu schwach bei SL=0.75):
+  - NZDCAD: PnL -21.7%, PF=0.79
+  - EURCHF: PnL -12.0%, PF=0.86
+  - GBPUSD: PnL +7.2%, PF=1.09 (zu schwach)
+  - USDCHF: PnL +7.4%, PF=1.08 (zu schwach)
+  - AUDCHF: PnL +8.0%, PF=1.10 (zu schwach)
+
+
+7. GETESTETE OPTIMIERUNGEN
+============================
+
+  | Test                                    | Ergebnis           |
+  |-----------------------------------------|--------------------|
+  | Exit-Indikatoren (Rex,ASH,SSL,HalfTrend)| Alle SCHLECHTER    |
+  | CCI Thresholds (>25,>50,>75,>100,>150)  | Alle SCHLECHTER    |
+  | Full-Close-Bug Fix                       | SCHLECHTER         |
+  | Trailing vs Full Close                   | Full Close BESSER  |
+  | Stochastic Params (36 Kombis)            | Smooth=5 BESSER    |
+  | Pending Signal (1-10 Tage)              | 7 Tage gewaehlt    |
+  | Risk-Skalierung (6 Methoden)            | Flat 2% BESSER     |
+  | DD-Throttle (23 Varianten)               | Ohne BESSER        |
+  | Alternative Baselines (30 Kombis)        | ALMA(70) BESSER    |
+  | SL Optimierung (0.25-2.50 ATR)           | SL=0.75 optimal    |
+  | Breakeven SL (0.10-1.50 ATR)             | BE@0.10 Intra BEST |
+  | 1H BE Session-Filter (429 Configs)       | 06-24 UTC, Buf=0.05|
+  | ATR Period (5-20)                         | ATR(14) optimal    |
+  | Pair Correlation Risk                     | Nicht uebernommen  |
+  | 24 vs 28 Paare                           | 24 Paare BESSER    |
+  | Win-Based Risk (40 Configs)              | Flat 2% BESSER     |
+  | Gold/Silver                               | Nicht profitabel   |
+  | Pair Eliminierung Runde 2                 | 23 Paare optimal   |
+  | TP Re-Optimierung (SL=0.75)              | TP=2.0 bestaetigt  |
+  | Risk% Optimierung (0.25-3%)              | 2% bestaetigt      |
+  | SL/TP Grid ohne BE (35 Configs)           | Ohne BE schlechter |
+  | SL/TP Grid mit BE (41 Configs)            | SL=0.75/TP=2.0 opt|
+  | ALMA Exit + BE                            | Marginal, nicht ueb|
+  | Range-Bound Filter (35 Configs)           | Marginal, nicht ueb|
+  | MinDist Filter (15 Configs)               | Alle SCHLECHTER    |
+  | Saison-/Monatsfilter                      | Inkonsistent       |
+  | Max offene Trades (13 Configs)            | Nicht uebernommen  |
+  | News alle High Impact                     | Zu viel gefiltert  |
+  | News Rate+NFP nur News-Tag                | BESSER, uebernommen|
+
+
+================================================================================

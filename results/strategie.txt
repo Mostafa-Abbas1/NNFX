@@ -1,0 +1,40 @@
+================================================================================
+  NNFX STRATEGIE - DOKUMENTATION
+  Stand: 2026-03-18
+================================================================================
+
+  HINWEIS: Aktuelle Strategie-Dokumentation befindet sich unter:
+  results/ALMA70_CCI20_Stoch1435_WAE_Pending7d_DDThrottle/strategie.txt
+  results/ALMA70_CCI20_Stoch1435_WAE_Pending7d_DDThrottle/ergebnisse.txt
+  results/ALMA70_CCI20_Stoch1435_WAE_Pending7d_DDThrottle/pair_yearly_results.txt
+
+
+KURZFASSUNG
+============
+
+  Baseline:         ALMA(70)
+  C1:               CCI(20) - CCI > 0 = LONG, CCI < 0 = SHORT
+  C2:               Stochastic(14,3,5) - K > D = LONG, K < D = SHORT
+  Volume:           WAE (default)
+  Entry:            Pending(7d), Freitags-Pause, MaxDist 3.0 ATR, News-Filter
+  News-Filter:      Kein Entry am Tag von Zinsentscheidungen/NFP (nur betroffene Paare)
+  SL:               0.75 ATR
+  TP:               2.0 ATR (Full Close 100%)
+  BE-SL:            0.10 ATR Trigger, 0.05 ATR Buffer, 06-24 UTC
+  Trailing:         2.0 ATR (nach TP-Hit, PARTIAL-State blockiert Paar)
+  Risk:             2.0% flat (kein DD-Throttle)
+  Paare:            23 Forex-Paare
+  Exit-Indikator:   Keiner
+
+ERGEBNISSE (2010-2025)
+=======================
+
+  CAGR:             +76.4%
+  Max Drawdown:     -36.4%
+  CAGR/DD Ratio:    2.10
+  Profit Factor:    1.46
+  Win Rate:         11.6%
+  Trades:           5126
+  Endkapital:       $87,891,750 (Start: $10,000)
+
+================================================================================

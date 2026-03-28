@@ -1,0 +1,7 @@
+Algorithm,Trades,Win_Rate_%,Profit_Factor,Return_%,Max_DD_%,Avg_Win_%,Avg_Loss_%,Trades_per_Year
+Trailing: Kijun-Sen,8174,60.61,0.713,-100.0,-100.0,0.926,-1.998,510.9
+Trailing: McGinley Dynamic,8694,60.52,0.708,-100.0,-100.0,0.923,-1.999,543.4
+Trailing: EMA,6773,60.12,0.698,-100.0,-100.0,0.925,-1.999,423.3
+Trailing: SMA,6167,59.9,0.698,-100.0,-100.0,0.933,-1.998,385.4
+Trailing: ALMA,9601,60.62,0.714,-100.0,-100.0,0.927,-1.998,600.1
+Trailing: HMA,15635,59.02,0.657,-100.0,-100.0,0.911,-1.998,977.2

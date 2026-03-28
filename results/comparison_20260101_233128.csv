@@ -1,0 +1,6 @@
+Algorithm,Trades,Win_Rate_%,Profit_Factor,Return_%,Max_DD_%,Avg_Win_%,Avg_Loss_%,Trades_per_Year
+ALMA+Stoch+WAE (Waddah Attar),5978,45.62,1.082,2914.81,-87.89,2.576,-1.998,373.6
+ALMA+Stoch+ATR Volatility,6660,44.88,1.072,1375.43,-96.23,2.63,-1.998,416.2
+ALMA+Stoch (kein Vol),6662,44.88,1.072,1369.4,-96.23,2.63,-1.998,416.4
+ALMA+Stoch+TDFI,6544,44.64,1.062,590.13,-95.66,2.631,-1.998,409.0
+ALMA+Stoch+Normalized Volume,1285,44.9,1.091,130.48,-75.17,2.678,-2.0,80.3
